@@ -1,0 +1,526 @@
+﻿<Window x:Class="Lab1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Lab1"
+        mc:Ignorable="d"
+        Title="Лабораторные работы #1,2" Height="800" Width="1000">
+    <Grid>
+        <TabControl FontFamily="{Binding ElementName=FontComboBox, Path=SelectedItem.FontFamily}">
+
+            <!--Вкладка: Основная-->
+            <TabItem Header="Основное">
+
+                <!--Настройки персонализации-->
+                <StackPanel Background="#4A4A4A">
+
+                    <TextBlock Text="--- Персонализация ---"
+                               Background="#00D2FF"
+                               TextAlignment="Center" 
+                               FontSize="20" FontWeight="Bold"
+                               Margin="0 0 0 12"/>
+
+                    <!--Темы-->
+                    <TextBlock Text="Темы" TextAlignment="Center" 
+                               Foreground="White"
+                               FontSize="16" FontWeight="Bold"
+                               Margin="0 0 0 5"/>
+
+                    <ComboBox x:Name="CurrThemeComboBox" SelectedIndex="0">
+                        <ComboBoxItem Content="Черная тема" HorizontalAlignment="Center"/>
+                        <ComboBoxItem Content="Белая тема" HorizontalAlignment="Center"/>
+                        <ComboBoxItem Content="Своя тема" HorizontalAlignment="Center"/>
+                    </ComboBox>
+
+                    <!--Язык-->
+                    <TextBlock Text="Язык" TextAlignment="Center"
+                               Foreground="White"
+                               FontSize="16" FontWeight="Bold"
+                               Margin="0 5"/>
+
+                    <ComboBox SelectedIndex="0">
+                        <ComboBoxItem Content="Русский" HorizontalAlignment="Center"/>
+
+                        <ComboBoxItem Content="Английский" HorizontalAlignment="Center"/>
+
+                        <ComboBoxItem Content="Китайский" HorizontalAlignment="Center"/>
+
+                        <ComboBoxItem Content="Хинди" HorizontalAlignment="Center"/>
+
+                        <ComboBoxItem Content="Испанский" HorizontalAlignment="Center"/>
+
+                        <ComboBoxItem Content="Французский" HorizontalAlignment="Center"/>
+                    </ComboBox>
+
+                    <Separator Margin="0 20"/>
+
+                    <!--Настройки шрифтов-->
+                    <TextBlock Text="--- Настройки шрифтов ---" 
+                               Background="#00D2FF"
+                               TextAlignment="Center" 
+                               FontSize="20" FontWeight="Bold"
+                               Margin="0 0 0 12"/>
+
+                    <ComboBox x:Name ="FontComboBox" SelectedIndex="0">
+                        <ComboBoxItem Content="Times New Roman" HorizontalAlignment="Center" 
+                                      FontFamily="Times New Roman"/>
+
+                        <ComboBoxItem Content="Segoe UI" HorizontalAlignment="Center"/>
+
+                        <ComboBoxItem Content="Yu Gothic UI" HorizontalAlignment="Center" 
+                                      FontFamily="Yu Gothic UI"/>
+
+                        <ComboBoxItem Content="Counter New" HorizontalAlignment="Center" 
+                                      FontFamily="Counter New"/>
+
+                        <ComboBoxItem Content="Arial" HorizontalAlignment="Center" 
+                                      FontFamily="Arial"/>
+                    </ComboBox>
+
+                    <!--Шрифты через слайдер-->
+                    <Slider Margin="0 10 0 0" 
+                            Minimum="0" Maximum="4"
+                            TickFrequency="1" IsSnapToTickEnabled="True"
+                            Value="{Binding ElementName=FontComboBox, Path=SelectedIndex, Mode=TwoWay}"/>
+
+                </StackPanel>
+
+            </TabItem>
+
+            <!--Вкладка: Цветовая палитра-->
+            <TabItem Header="Цветовая палитра">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto">
+                    <StackPanel>
+
+                        <!--Текущая тема-->
+                        <StackPanel Orientation="Horizontal" Margin="0 10 0 0">
+
+                            <TextBlock Text="Текущая тема:"
+                                       Margin="0 0 15 0"
+                                       FontSize="18" FontWeight="Bold"/>
+
+                            <TextBox Text="{Binding ElementName=CurrThemeComboBox, Path=SelectedItem.Content}"
+                                     IsReadOnly="True"
+                                     FontSize="14"/>
+
+                        </StackPanel>
+
+                        <Separator Margin="0 10 0 10"/>
+
+                        <!--Основной цвет-->
+                        <TextBlock Text="Основной цвет" TextAlignment="Center"
+                                   Margin="0 0 0 0" Background="#121212"
+                                   FontWeight="Bold" FontSize="20" Foreground="Snow"/>
+
+                        <!--Таблица оттенков основного цвета-->
+                        <DataGrid x:Name="MainColorDataGrid"
+                                  Margin="0 5 0 0" AutoGenerateColumns="False"
+                                  FontSize="14">
+                            <DataGrid.Columns>
+
+                                <DataGridTextColumn Header="Цвет" MinWidth="100">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Background" Value="{Binding Code}"/>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+
+                                <DataGridTextColumn Header="RGB код" Binding="{Binding Code}"/>
+                                <DataGridTextColumn Header="Наименование" Binding="{Binding Name}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+
+                        <!--Акцентный цвет-->
+                        <TextBlock Text="Акцентный цвет" TextAlignment="Center"
+                                   Margin="0 15 0 0" Background="#00D2FF"
+                                   FontWeight="Bold" FontSize="20" Foreground="#121212"/>
+
+                        <!--Таблица оттенков акцентного цвета-->
+                        <DataGrid x:Name="SubColorDataGrid"
+                                  Margin="0 5 0 0" AutoGenerateColumns="False"
+                                  FontSize="14">
+                            <DataGrid.Columns>
+
+                                <DataGridTextColumn Header="Цвет" MinWidth="100">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Background" Value="{Binding Code}"/>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+
+                                <DataGridTextColumn Header="RGB код" Binding="{Binding Code}"/>
+                                <DataGridTextColumn Header="Наименование" Binding="{Binding Name}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+
+                        <!--Индикаторные цвета-->
+                        <TextBlock Text="Индекаторные цвета" TextAlignment="Center"
+                                   Margin="0 25 0 0" Background="Orange"
+                                   FontWeight="Bold" FontSize="20" Foreground="#121212"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+
+                            <!--Успех-->
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Успех" TextAlignment="Center"
+                                           Margin="0 10 0 0" Background="#4CAF50"
+                                           FontWeight="Bold" FontSize="18" Foreground="#121212"/>
+
+                                <DataGrid x:Name="SuccessColorDataGrid"
+                                          Margin="0 5 0 0" AutoGenerateColumns="False"
+                                          FontSize="14">
+                                    <DataGrid.Columns>
+
+                                        <DataGridTextColumn Header="Цвет" MinWidth="50">
+                                            <DataGridTextColumn.ElementStyle>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Background" Value="{Binding Code}"/>
+                                                </Style>
+                                            </DataGridTextColumn.ElementStyle>
+                                        </DataGridTextColumn>
+
+                                        <DataGridTextColumn Header="RGB код" Binding="{Binding Code}"/>
+                                        <DataGridTextColumn Header="Наименование" Binding="{Binding Name}"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+
+                            <!--Ошибка-->
+                            <StackPanel Grid.Column="1" Margin="10 0">
+                                <TextBlock Text="Ошибка" TextAlignment="Center"
+                                           Margin="0 10 0 0" Background="#F44336"
+                                           FontWeight="Bold" FontSize="18" Foreground="#121212"/>
+
+                                <DataGrid x:Name="ErrorColorDataGrid"
+                                          Margin="0 5 0 0" AutoGenerateColumns="False"
+                                          FontSize="14">
+                                    <DataGrid.Columns>
+
+                                        <DataGridTextColumn Header="Цвет" MinWidth="50">
+                                            <DataGridTextColumn.ElementStyle>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Background" Value="{Binding Code}"/>
+                                                </Style>
+                                            </DataGridTextColumn.ElementStyle>
+                                        </DataGridTextColumn>
+
+                                        <DataGridTextColumn Header="RGB код" Binding="{Binding Code}"/>
+                                        <DataGridTextColumn Header="Наименование" Binding="{Binding Name}"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+
+                            <!--Информация-->
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Информация" TextAlignment="Center"
+                                           Margin="0 10 0 0" Background="#00BCD4"
+                                           FontWeight="Bold" FontSize="18" Foreground="#121212"/>
+
+                                <DataGrid x:Name="InfoColorDataGrid"
+                                          Margin="0 5 0 0" AutoGenerateColumns="False"
+                                          FontSize="14">
+                                    <DataGrid.Columns>
+
+                                        <DataGridTextColumn Header="Цвет" MinWidth="50">
+                                            <DataGridTextColumn.ElementStyle>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Background" Value="{Binding Code}"/>
+                                                </Style>
+                                            </DataGridTextColumn.ElementStyle>
+                                        </DataGridTextColumn>
+
+                                        <DataGridTextColumn Header="RGB код" Binding="{Binding Code}"/>
+                                        <DataGridTextColumn Header="Наименование" Binding="{Binding Name}"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+
+            </TabItem>
+
+            <!--Вкладка: Элементы управления-->
+            <TabItem Header="Элементы управления">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+
+                        <!--Кнопки-->
+                        <Expander Header="Кнопки (Обычные, состояния, переключатели)" IsExpanded="True" Margin="0 0 0 10">
+                            <Grid Margin="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" MinWidth="100"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <!--Заголовки столбцов-->
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="Основной" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Row="0" Grid.Column="2" Text="Акцентный" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Row="0" Grid.Column="3" Text="Успех" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Row="0" Grid.Column="4" Text="Ошибка" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Row="0" Grid.Column="5" Text="Инфо" FontWeight="Bold" HorizontalAlignment="Center"/>
+
+                                <!--Обычные кнопки-->
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Обычная" VerticalAlignment="Center"/>
+                                <Button Grid.Row="1" Grid.Column="1" Content="Button" Background="#121212" Foreground="White" Margin="5"/>
+                                <Button Grid.Row="1" Grid.Column="2" Content="Button" Background="#00D2FF" Margin="5"/>
+                                <Button Grid.Row="1" Grid.Column="3" Content="Button" Background="#4CAF50" Margin="5"/>
+                                <Button Grid.Row="1" Grid.Column="4" Content="Button" Background="#F44336" Margin="5"/>
+                                <Button Grid.Row="1" Grid.Column="5" Content="Button" Background="#00BCD4" Margin="5"/>
+
+                                <!--Неактивные кнопки-->
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Неактивная" VerticalAlignment="Center"/>
+                                <Button Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="5" Content="Button" IsEnabled="False" Margin="5"/>
+                                
+                                <!--Кнопки-переключатели-->
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Переключатель" VerticalAlignment="Center"/>
+                                <ToggleButton Grid.Row="3" Grid.Column="1" Content="Toggle" Background="#121212" Foreground="White" Margin="5"/>
+                                <ToggleButton Grid.Row="3" Grid.Column="2" Content="Toggle" Background="#00D2FF" Margin="5"/>
+                                <ToggleButton Grid.Row="3" Grid.Column="3" Content="Toggle" Background="#4CAF50" Margin="5"/>
+                                <ToggleButton Grid.Row="3" Grid.Column="4" Content="Toggle" Background="#F44336" Margin="5"/>
+                                <ToggleButton Grid.Row="3" Grid.Column="5" Content="Toggle" Background="#00BCD4" Margin="5"/>
+                            </Grid>
+                        </Expander>
+
+                        <!--Ввод текста и списки-->
+                        <Expander Header="Ввод текста и списки (TextBox, ComboBox, ListBox...)" Margin="0 0 0 10">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="Текстовые поля:" FontWeight="Bold" Margin="0 0 0 5"/>
+                                <TextBox Text="Обычный TextBox" Margin="0 0 0 5" Padding="2"/>
+                                <PasswordBox Password="password" Margin="0 0 0 5" Padding="2"/>
+                                <RichTextBox Height="50" Margin="0 0 0 10" MinWidth="400">
+                                    <FlowDocument>
+                                        <Paragraph>RichTextBox предназначен для ввода и форматирования сложного текста.</Paragraph>
+                                    </FlowDocument>
+                                </RichTextBox>
+
+                                <TextBlock Text="Списки:" FontWeight="Bold" Margin="0 0 0 5"/>
+                                <ComboBox SelectedIndex="0" Margin="0 0 0 5">
+                                    <ComboBoxItem Content="Элемент ComboBox 1"/>
+                                    <ComboBoxItem Content="Элемент ComboBox 2"/>
+                                </ComboBox>
+                                
+                                <ListBox Height="50">
+                                    <ListBoxItem Content="Элемент ListBox 1"/>
+                                    <ListBoxItem Content="Элемент ListBox 2"/>
+                                </ListBox>
+                                
+                            </StackPanel>
+                        </Expander>
+
+                        <!--Текст-->
+                        <Expander Header="Текст (TextBlock, Label)" Margin="0 0 0 10">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="Заголовок 1" FontSize="24" FontWeight="Bold" Margin="0 0 0 5"/>
+                                <TextBlock Text="Заголовок 2" FontSize="20" FontWeight="Bold" Margin="0 0 0 5"/>
+                                <TextBlock Text="Заголовок 3" FontSize="16" FontWeight="Bold" Margin="0 0 0 5"/>
+                                <TextBlock Text="Обычный текст." FontSize="14" Margin="0 5 0 0"/>
+                                <TextBlock Text="Подпись" FontSize="11" Foreground="Gray" Margin="0 2 0 5"/>
+
+                                <Label Content="Это элемент Label" Margin="0 5 0 0" Padding="0"/>
+                            </StackPanel>
+                        </Expander>
+
+                        <!--Сложные элементы-->
+                        <Expander Header="Сложные элементы (TreeView, DataGrid, ProgressBar)" Margin="0 0 0 10">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="Индикатор загрузки (ProgressBar):" Margin="0 0 0 5"/>
+
+                                <ProgressBar Value="75" Height="20" Margin="0 0 0 15" Foreground="#4CAF50"/>
+
+                                <TextBlock Text="Дерево (TreeView):" Margin="0 0 0 5"/>
+                                <TreeView Height="70" Margin="0 0 0 15">
+                                    <TreeViewItem Header="Корневой узел 1" IsExpanded="True">
+                                        <TreeViewItem Header="Дочерний узел 1.1"/>
+                                        <TreeViewItem Header="Дочерний узел 1.2"/>
+                                    </TreeViewItem>
+                                </TreeView>
+
+                                <TextBlock Text="Таблица (DataGrid):" Margin="0 0 0 5"/>
+                                <!--Пустая таблица-->
+                                <DataGrid Height="80" AutoGenerateColumns="True">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Колонка 1" Width="*" MinWidth="100"/>
+                                        <DataGridTextColumn Header="Колонка 2" Width="*" MinWidth="100"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Expander>
+
+                        <!--Меню и подсказки-->
+                        <Expander Header="Меню и подсказки" Margin="0 0 0 10">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="Главное меню:" Margin="0 0 0 5" FontSize="16"/>
+                                <Menu Margin="0 0 0 15" Background="LightGray">
+                                    <MenuItem Header="Файл">
+                                        <MenuItem Header="Создать"/>
+                                        <MenuItem Header="Открыть"/>
+                                        <Separator/>
+                                        <MenuItem Header="Выход"/>
+                                    </MenuItem>
+                                    <MenuItem Header="Правка">
+                                        <MenuItem Header="Копировать"/>
+                                        <MenuItem Header="Вставить"/>
+                                    </MenuItem>
+                                </Menu>
+
+                                <!--Всплывающая подсказка-->
+                                <Button Content="Наведите на меня мышку (ToolTip)" Padding="10 5" HorizontalAlignment="Left" Margin="0 0 0 15">
+                                    <Button.ToolTip>
+                                        <ToolTip>
+                                            <TextBlock Text="Пример всплывающей подсказки" FontWeight="Bold"/>
+                                        </ToolTip>
+                                    </Button.ToolTip>
+                                </Button>
+
+                                <!--Контекстное меню-->
+                                <TextBlock Text="Кликните по мне правой кнопкой мыши (ContextMenu)" 
+                                           Background="#E0E0E0" Padding="10" HorizontalAlignment="Left" Cursor="Hand">
+                                    <TextBlock.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="Копировать текст"/>
+                                            <MenuItem Header="Выделить всё"/>
+                                            <Separator/>
+                                            <MenuItem Header="Свойства"/>
+                                        </ContextMenu>
+                                    </TextBlock.ContextMenu>
+                                </TextBlock>
+                            </StackPanel>
+                        </Expander>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!--Вкладка: Контейнеры компоновки-->
+            <TabItem Header="Контейнеры компоновки">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+
+                        <TextBlock Text="Сравнение контейнеров компоновки" 
+                                   FontSize="20" FontWeight="Bold"
+                                   TextAlignment="Center" Margin="0 0 0 15"/>
+
+                        <!--Canvas-->
+                        <Expander Header="5. Canvas (Холст)" Margin="0 0 0 10">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="Позволяет располагать элементы по абсолютным координатам (отступ сверху, отступ слева). При изменении размеров окна элементы остаются на своих координатах." TextWrapping="Wrap" Margin="0 0 0 10"/>
+                                <Canvas Height="120" Background="LightGray">
+                                    <Border Width="60" Height="40" Background="#121212" Canvas.Top="10" Canvas.Left="10"/>
+                                    <Border Width="60" Height="40" Background="#F44336" Canvas.Top="40" Canvas.Left="40"/>
+                                    <Border Width="60" Height="40" Background="#00BCD4" Canvas.Top="70" Canvas.Left="70"/>
+                                </Canvas>
+                            </StackPanel>
+                        </Expander>
+
+                        <!--StackPanel-->
+                        <Expander Header="1. StackPanel (Стек)" IsExpanded="True" Margin="0 0 0 10">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="Располагает элементы строго друг за другом по горизонтали или вертикали." Margin="0 0 0 10"/>
+                                <StackPanel Orientation="Horizontal" Background="LightGray">
+                                    <Border Width="60" Height="40" Background="#121212" Margin="5">
+                                        <TextBlock Text="1" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border Width="60" Height="40" Background="#00D2FF" Margin="5">
+                                        <TextBlock Text="2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border Width="60" Height="40" Background="#4CAF50" Margin="5">
+                                        <TextBlock Text="3" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </StackPanel>
+                            </StackPanel>
+                        </Expander>
+
+                        <!--WrapPanel-->
+                        <Expander Header="2. WrapPanel (Перенос)" Margin="0 0 0 10">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="Располагает элементы в строку, но если они не помещаются в ширину контейнера — переносит их на новую строку." Margin="0 0 0 10"/>
+                                <!-- Ограничиваем ширину контейнера, чтобы показать перенос -->
+                                <WrapPanel Width="160" HorizontalAlignment="Left" Background="LightGray">
+                                    <Border Width="60" Height="40" Background="#121212" Margin="5"/>
+                                    <Border Width="60" Height="40" Background="#00D2FF" Margin="5"/>
+                                    <Border Width="60" Height="40" Background="#4CAF50" Margin="5"/>
+                                    <Border Width="60" Height="40" Background="#F44336" Margin="5"/>
+                                    <Border Width="60" Height="40" Background="#00BCD4" Margin="5"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Expander>
+
+                        <!--DockPanel-->
+                        <Expander Header="3. DockPanel (Привязка к краям)" Margin="0 0 0 10">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="Позволяет 'прилепить' элементы к краям окна (Верх, Низ, Лево, Право). Последний элемент занимает всё оставшееся место по центру." TextWrapping="Wrap" Margin="0 0 0 10"/>
+                                <DockPanel Height="150" Background="LightGray">
+                                    <Border DockPanel.Dock="Top" Height="30" Background="#121212" Margin="2">
+                                        <TextBlock Text="Top" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border DockPanel.Dock="Bottom" Height="30" Background="#00BCD4" Margin="2">
+                                        <TextBlock Text="Bottom" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border DockPanel.Dock="Left" Width="50" Background="#00D2FF" Margin="2">
+                                        <TextBlock Text="Left" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border DockPanel.Dock="Right" Width="50" Background="#F44336" Margin="2">
+                                        <TextBlock Text="Right" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <!--Последний элемент занимает центр-->
+                                    <Border Background="#4CAF50" Margin="2">
+                                        <TextBlock Text="Center" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </DockPanel>
+                            </StackPanel>
+                        </Expander>
+
+                        <!--Grid-->
+                        <Expander Header="4. Grid (Сетка)" Margin="0 0 0 10">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="Самый гибкий контейнер. Делит пространство на строки и столбцы (как таблица)." Margin="0 0 0 10"/>
+                                <Grid Height="120" Background="LightGray">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="2*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Строка 0, Колонка 0 -->
+                                    <Border Grid.Row="0" Grid.Column="0" Background="#121212" Margin="2"/>
+                                    <!-- Строка 0, Колонка 1 -->
+                                    <Border Grid.Row="0" Grid.Column="1" Background="#00D2FF" Margin="2"/>
+                                    <!-- Строка 1, объединяющая 2 колонки (Колонка 0 и 1) -->
+                                    <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Background="#4CAF50" Margin="2"/>
+                                </Grid>
+                            </StackPanel>
+                        </Expander>
+
+                        
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
