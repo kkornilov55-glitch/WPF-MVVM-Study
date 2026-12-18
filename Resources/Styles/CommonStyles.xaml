@@ -45,5 +45,14 @@
         <Setter Property="Background" Value="{DynamicResource InfoBrush}"/>
         <Setter Property="Foreground" Value="White"/>
     </Style>
-    
+
+
+    <Style TargetType="Expander">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+    </Style>
+
+    <Style TargetType="Label">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+    </Style>
+
 </ResourceDictionary>

@@ -363,8 +363,9 @@
                                 </Button>
 
                                 <!--Контекстное меню-->
-                                <TextBlock Text="Кликните по мне правой кнопкой мыши (ContextMenu)" 
-                                           Background="#E0E0E0" Padding="10" HorizontalAlignment="Left" Cursor="Hand">
+                                <TextBlock Text="Кликните по мне правой кнопкой мыши (ContextMenu)"
+                                           Background="#E0E0E0" Foreground="Black"
+                                           Padding="10" HorizontalAlignment="Left" Cursor="Hand">
                                     <TextBlock.ContextMenu>
                                         <ContextMenu>
                                             <MenuItem Header="Копировать текст"/>
@@ -386,7 +387,8 @@
                 <ScrollViewer HorizontalScrollBarVisibility="Auto">
                     <StackPanel Margin="10">
 
-                        <TextBlock Text="Сравнение контейнеров компоновки" 
+                        <TextBlock Text="Сравнение контейнеров компоновки"
+                                   Foreground="{DynamicResource TextBrush}"
                                    FontSize="20" FontWeight="Bold"
                                    TextAlignment="Center" Margin="0 0 0 15"/>
 
